@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1132916 - HW10</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <h1>1132916 - HW10</h1>
+
+    <div class="status-display" id="status">準備好了嗎？輪到你囉！(糖果隊)</div>
+
+    <div class="controls">
+        <div class="score-box" id="scoreBoxBlack" style="background: var(--ppg-pink); color: #fff;">糖果隊 (黑棋): <span id="blackScore">2</span></div>
+        <div class="score-box" id="scoreBoxWhite" style="background: var(--ppg-blue); color: #fff;">香料隊 (白棋): <span id="whiteScore">2</span></div>
+        
+        <div style="display: flex; align-items: center; gap: 5px;">
+            <label style="color: var(--ppg-dark);">對手強度：</label>
+            <select id="difficulty">
+                <option value="basic">初級壞蛋 (隨機)</option>
+                <option value="advanced" selected>魔人啾啾 (進階)</option>
+            </select>
+        </div>
+        
+        <button id="restartBtn">拯救世界 (重新開始)</button>
+    </div>
+
+    <div class="board-wrap">
+        <div id="board" class="board" role="grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

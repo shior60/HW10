@@ -1,0 +1,215 @@
+/* --- CSS 部分：飛天小女警主題 --- */
+:root {
+    --cell-size: 55px;
+    --board-gap: 5px;
+    --ppg-pink: #FF69B4;   /* 花花 */
+    --ppg-blue: #87CEEB;   /* 泡泡 */
+    --ppg-green: #90EE90;  /* 毛毛 */
+    --ppg-dark: #333;      /* 邊框 */
+    --ppg-bg-gradient: radial-gradient(circle, #ffffff, #ffe6f2, #e6f7ff);
+}
+
+body {
+    font-family: 'Fredoka One', cursive, sans-serif;
+    background: var(--ppg-bg-gradient);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    perspective: 1200px;
+}
+
+h1 {
+    margin-top: 10px;
+    font-size: 2.5em;
+    color: var(--ppg-pink);
+    text-shadow: 3px 3px 0 #fff, 5px 5px 0 var(--ppg-dark);
+    letter-spacing: 2px;
+    transform: rotate(-3deg);
+}
+
+.controls {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 4px solid var(--ppg-dark);
+    border-radius: 25px;
+    box-shadow: inset 0 0 20px rgba(255,105,180,0.2), 5px 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.status-display {
+    font-size: 1.4em;
+    color: var(--ppg-dark);
+    background: #fff;
+    padding: 10px 20px;
+    border: 3px solid var(--ppg-dark);
+    border-radius: 20px 20px 20px 0;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0 var(--ppg-blue);
+    min-width: 250px;
+    text-align: center;
+    animation: float 3s ease-in-out infinite;
+}
+
+.board-wrap {
+    background: linear-gradient(135deg, var(--ppg-pink), var(--ppg-blue), var(--ppg-green));
+    padding: 12px;
+    border-radius: 20px;
+    border: 4px solid var(--ppg-dark);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 0 30px rgba(255,255,255,0.5);
+    transform: rotateX(25deg);
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, var(--cell-size));
+    grid-template-rows: repeat(8, var(--cell-size));
+    gap: var(--board-gap);
+    background-color: #fff;
+    border-radius: 12px;
+    padding: var(--board-gap);
+    border: 3px solid var(--ppg-dark);
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: #f0f8ff;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.cell:hover {
+    border-color: var(--ppg-pink);
+    background-color: #fff0f5;
+}
+
+/* 修改這一段 */
+.cell.possible::after {
+    /* 讀取 HTML 標籤上的 data-count 屬性值 */
+    content: attr(data-count);
+    
+    /* 飛天小女警風格的數字樣式 */
+    font-size: 28px;
+    font-weight: 900; /* 超粗體 */
+    color: rgba(255, 105, 180, 0.9); /* 鮮豔的粉紅色 */
+    
+    /* 加上白色描邊，讓數字在深色棋盤上更清楚 */
+    -webkit-text-stroke: 1.5px #fff; 
+    
+    /* 讓數字有點彈跳感 */
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10; /* 確保浮在最上面 */
+    pointer-events: none; /* 讓滑鼠點擊穿透數字，點到下面的格子 */
+}
+
+/* 新增一個彈跳動畫 */
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    80% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.piece {
+    width: 85%;
+    height: 85%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.piece.black { transform: rotateY(0deg); }
+.piece.white { transform: rotateY(180deg); }
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 50%;
+    border: 3px solid var(--ppg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 2px 2px 0 var(--ppg-dark);
+}
+
+.face.front {
+    background: radial-gradient(circle at 30% 30%, #ff99cc, var(--ppg-pink));
+    transform: rotateY(0deg);
+    box-shadow: 0 4px 0 #c71585, 0 8px 10px rgba(0,0,0,0.3);
+}
+.face.front::after { content: '★'; } 
+
+.face.back {
+    background: radial-gradient(circle at 30% 30%, #b3e0ff, var(--ppg-blue));
+    transform: rotateY(180deg);
+    box-shadow: 0 4px 0 #4682b4, 0 8px 10px rgba(0,0,0,0.3);
+}
+.face.back::after { content: '●'; font-size: 20px; }
+
+.score-box {
+    padding: 8px 20px;
+    border-radius: 25px;
+    border: 3px solid var(--ppg-dark);
+    font-weight: bold;
+    font-size: 1.1em;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+}
+
+select, button {
+    font-family: 'Fredoka One', cursive;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 3px solid var(--ppg-dark);
+    background: #fff;
+    cursor: pointer;
+    font-size: 1em;
+    box-shadow: 3px 3px 0 var(--ppg-dark);
+    transition: all 0.1s;
+    outline: none;
+}
+
+button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ppg-dark);
+}
+
+#restartBtn {
+    background-color: var(--ppg-green);
+    color: var(--ppg-dark);
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+    100% { transform: scale(0.8); opacity: 0.5; }
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
